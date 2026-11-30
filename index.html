@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration | MAD Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">M</div>
+          <div>
+            <p class="brand-eyebrow">Academic Admissions 2026–2027</p>
+            <h1 class="brand-title">Welcome to MAD — Student Registration</h1>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="toggle-directory-btn" class="btn btn-secondary">
+            Registered Students <span id="student-count-badge" class="badge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-layout">
+      <section class="form-panel" aria-labelledby="form-heading">
+        <div class="panel-intro">
+          <div>
+            <h2 id="form-heading">New Student Enrollment Form</h2>
+            <p class="muted">Complete all required fields marked with <span class="req">*</span> to submit your registration.</p>
+          </div>
+          <div class="completion-meter" aria-live="polite">
+            <div class="meter-label">
+              <span>Form Completion</span>
+              <strong id="completion-percent">0%</strong>
+            </div>
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="completion-bar-wrap">
+              <div class="meter-fill" id="completion-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <form id="registration-form" novalidate>
+          <!-- 1. Personal Details -->
+          <fieldset class="form-section">
+            <legend>
+              <span class="step-num">01</span>
+              Personal Information
+            </legend>
+
+            <div class="photo-upload-row">
+              <div class="avatar-preview" id="avatar-preview" aria-label="Student photo preview">
+                <span class="avatar-placeholder">Photo</span>
+              </div>
+              <div class="photo-controls">
+                <label for="studentPhoto" class="field-label">Profile Photograph <span class="optional">(Optional)</span></label>
+                <input type="file" id="studentPhoto" name="studentPhoto" accept="image/png, image/jpeg, image/webp" class="file-input" />
+                <p class="hint">JPG, PNG, or WebP up to 2 MB. Used for your student ID badge.</p>
+                <p class="error-msg" id="studentPhoto-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="firstName" class="field-label">First Name <span class="req">*</span></label>
+                <input type="text" id="firstName" name="firstName" autocomplete="given-name" placeholder="e.g., Akhil" required minlength="2" />
+                <p class="error-msg" id="firstName-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="lastName" class="field-label">Last Name <span class="req">*</span></label>
+                <input type="text" id="lastName" name="lastName" autocomplete="family-name" placeholder="e.g., Sharma" required minlength="2" />
+                <p class="error-msg" id="lastName-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="dob" class="field-label">Date of Birth <span class="req">*</span></label>
+                <input type="date" id="dob" name="dob" required />
+                <p class="error-msg" id="dob-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="gender" class="field-label">Gender <span class="req">*</span></label>
+                <select id="gender" name="gender" required>
+                  <option value="">Select gender</option>
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Non-binary">Non-binary</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+                <p class="error-msg" id="gender-error" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 2. Contact & Address -->
+          <fieldset class="form-section">
+            <legend>
+              <span class="step-num">02</span>
+              Contact &amp; Address Details
+            </legend>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="email" class="field-label">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="student@example.com" required />
+                <p class="error-msg" id="email-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="phone" class="field-label">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 98765 43210" required />
+                <p class="error-msg" id="phone-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field span-2">
+                <label for="address" class="field-label">Street Address <span class="req">*</span></label>
+                <input type="text" id="address" name="address" autocomplete="street-address" placeholder="House / Apartment no., Street, Locality" required minlength="5" />
+                <p class="error-msg" id="address-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="city" class="field-label">City <span class="req">*</span></label>
+                <input type="text" id="city" name="city" autocomplete="address-level2" placeholder="e.g., Coimbatore" required />
+                <p class="error-msg" id="city-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="postalCode" class="field-label">Postal / ZIP Code <span class="req">*</span></label>
+                <input type="text" id="postalCode" name="postalCode" autocomplete="postal-code" placeholder="e.g., 641001" required />
+                <p class="error-msg" id="postalCode-error" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 3. Academic Details -->
+          <fieldset class="form-section">
+            <legend>
+              <span class="step-num">03</span>
+              Academic Program Selection
+            </legend>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="programLevel" class="field-label">Program Level <span class="req">*</span></label>
+                <select id="programLevel" name="programLevel" required>
+                  <option value="">Select program level</option>
+                  <option value="Undergraduate">Undergraduate (B.Sc / B.Tech / BCA)</option>
+                  <option value="Postgraduate">Postgraduate (M.Sc / M.Tech / MCA)</option>
+                  <option value="Diploma">Diploma / Certification</option>
+                </select>
+                <p class="error-msg" id="programLevel-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="department" class="field-label">Department / Specialization <span class="req">*</span></label>
+                <select id="department" name="department" required>
+                  <option value="">Select department</option>
+                  <option value="Mobile Application Development (MAD)">Mobile Application Development (MAD)</option>
+                  <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                  <option value="Artificial Intelligence & Data Science">Artificial Intelligence &amp; Data Science</option>
+                  <option value="Cybersecurity & Cloud Systems">Cybersecurity &amp; Cloud Systems</option>
+                  <option value="UI/UX & Interactive Media">UI/UX &amp; Interactive Media</option>
+                </select>
+                <p class="error-msg" id="department-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="intakeTerm" class="field-label">Intake Term <span class="req">*</span></label>
+                <select id="intakeTerm" name="intakeTerm" required>
+                  <option value="">Select intake</option>
+                  <option value="Fall 2026">Fall 2026</option>
+                  <option value="Spring 2027">Spring 2027</option>
+                  <option value="Summer 2027">Summer 2027</option>
+                </select>
+                <p class="error-msg" id="intakeTerm-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="studyMode" class="field-label">Study Mode <span class="req">*</span></label>
+                <div class="radio-group" role="radiogroup" aria-labelledby="studyMode-label">
+                  <span id="studyMode-label" class="sr-only">Study Mode</span>
+                  <label class="radio-pill">
+                    <input type="radio" name="studyMode" value="Full-Time" checked />
+                    <span>Full-Time</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="studyMode" value="Part-Time" />
+                    <span>Part-Time</span>
+                  </label>
+                  <label class="radio-pill">
+                    <input type="radio" name="studyMode" value="Hybrid" />
+                    <span>Hybrid</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="previousSchool" class="field-label">Previous Institution <span class="req">*</span></label>
+                <input type="text" id="previousSchool" name="previousSchool" placeholder="High school or college name" required />
+                <p class="error-msg" id="previousSchool-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="gpa" class="field-label">Prior Percentage / GPA <span class="req">*</span></label>
+                <input type="text" id="gpa" name="gpa" placeholder="e.g., 88% or 3.7/4.0" required />
+                <p class="error-msg" id="gpa-error" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 4. Emergency Contact & Portal Account -->
+          <fieldset class="form-section">
+            <legend>
+              <span class="step-num">04</span>
+              Guardian Contact &amp; Portal Account
+            </legend>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="guardianName" class="field-label">Guardian / Emergency Contact <span class="req">*</span></label>
+                <input type="text" id="guardianName" name="guardianName" placeholder="Full name" required />
+                <p class="error-msg" id="guardianName-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="guardianPhone" class="field-label">Guardian Phone <span class="req">*</span></label>
+                <input type="tel" id="guardianPhone" name="guardianPhone" placeholder="+91 98765 00000" required />
+                <p class="error-msg" id="guardianPhone-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="password" class="field-label">Portal Password <span class="req">*</span></label>
+                <div class="password-wrap">
+                  <input type="password" id="password" name="password" autocomplete="new-password" placeholder="Minimum 8 characters" required minlength="8" />
+                  <button type="button" class="toggle-pw" data-target="password" aria-label="Show password">Show</button>
+                </div>
+                <div class="strength-bar" aria-hidden="true">
+                  <span id="strength-fill"></span>
+                </div>
+                <p class="hint" id="strength-text">Use at least 8 characters with letters and numbers.</p>
+                <p class="error-msg" id="password-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="confirmPassword" class="field-label">Confirm Password <span class="req">*</span></label>
+                <div class="password-wrap">
+                  <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password" placeholder="Re-enter password" required />
+                  <button type="button" class="toggle-pw" data-target="confirmPassword" aria-label="Show confirm password">Show</button>
+                </div>
+                <p class="error-msg" id="confirmPassword-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="consent-box">
+              <label class="checkbox-label">
+                <input type="checkbox" id="terms" name="terms" required />
+                <span>I confirm that the information provided above is accurate and agree to the <strong>Student Code of Conduct</strong> and <strong>Admissions Policy</strong>. <span class="req">*</span></span>
+              </label>
+              <p class="error-msg" id="terms-error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <div class="form-actions">
+            <button type="button" id="reset-btn" class="btn btn-ghost">Clear Form</button>
+            <button type="submit" class="btn btn-primary">Complete Registration</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Live ID Card Preview & Confirmation Sidebar -->
+      <aside class="side-panel" aria-label="Live Registration Preview">
+        <div class="id-card" id="live-id-card">
+          <div class="id-card-header">
+            <span class="id-badge">STUDENT PASS PREVIEW</span>
+            <span class="id-term" id="preview-term">Fall 2026</span>
+          </div>
+          <div class="id-card-body">
+            <div class="id-avatar" id="preview-avatar">
+              <span id="preview-initials">ST</span>
+            </div>
+            <div class="id-meta">
+              <h3 id="preview-name">Your Full Name</h3>
+              <p id="preview-dept" class="id-dept">Select a department</p>
+              <p id="preview-level" class="id-level">Program Level • Full-Time</p>
+            </div>
+          </div>
+          <div class="id-card-footer">
+            <div>
+              <span class="footer-label">Email</span>
+              <span class="footer-val" id="preview-email">—</span>
+            </div>
+            <div>
+              <span class="footer-label">Status</span>
+              <span class="status-pill" id="preview-status">Draft</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <h3>Registration Checklist</h3>
+          <ul class="checklist">
+            <li>Valid email address for portal credentials</li>
+            <li>Active phone number &amp; guardian contact</li>
+            <li>Prior academic institution &amp; GPA/percentage</li>
+            <li>Minimum 8-character account password</li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-backdrop" id="confirmation-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal-card">
+        <div class="modal-success-icon" aria-hidden="true">✓</div>
+        <h2 id="modal-title">Registration Successful!</h2>
+        <p class="muted">Your student application has been recorded locally in this browser.</p>
+
+        <div class="receipt-box" id="receipt-details"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="print-receipt-btn" class="btn btn-secondary">Print Summary</button>
+          <button type="button" id="close-modal-btn" class="btn btn-primary">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Registered Students Directory Drawer -->
+    <div class="drawer-backdrop" id="directory-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <div>
+            <h2 id="drawer-title">Registered Students</h2>
+            <p class="muted">Saved submissions in local browser storage</p>
+          </div>
+          <button type="button" id="close-drawer-btn" class="btn btn-ghost" aria-label="Close directory">✕</button>
+        </div>
+        <div class="drawer-body" id="directory-list"></div>
+        <div class="drawer-footer">
+          <button type="button" id="clear-directory-btn" class="btn btn-danger-outline">Clear All Records</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
